@@ -1,0 +1,2235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICMR 2027 Extramural Grants Hub — NRIIMS &amp; Statewide Faculty Portal</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Merriweather -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#1F3864',
+              dark: '#152747',
+              light: '#2A4A80'
+            },
+            steel: {
+              DEFAULT: '#2E75B6',
+              light: '#EBF3FA'
+            },
+            gold: {
+              DEFAULT: '#C59B27',
+              light: '#FBF6E6',
+              dark: '#9E7B1B'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Merriweather', 'Cambria', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .serif-heading {
+      font-family: 'Merriweather', Cambria, Georgia, serif;
+    }
+
+    /* Smooth tab transitions */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.22s ease-out;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Subtle pulse highlight for cross-tab prefill */
+    @keyframes ringPulse {
+      0% { box-shadow: 0 0 0 0 rgba(197, 155, 39, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(197, 155, 39, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(197, 155, 39, 0); }
+    }
+    .pulse-highlight {
+      animation: ringPulse 0.9s ease-out 2;
+      border-color: #C59B27 !important;
+    }
+
+    /* Custom scrollbar for horizontal tab bar on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Toast Notification */
+    #toast-container {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    /* Range slider styling */
+    input[type="range"].rubric-slider {
+      accent-color: #1F3864;
+    }
+
+    /* Print Styling for Official Call Letter & Idea Print */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      body.printing-call-letter .tab-panel {
+        display: none !important;
+      }
+      body.printing-call-letter #tab-call-letter {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      body.printing-call-letter #call-letter-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+      body.printing-idea .tab-panel {
+        display: none !important;
+      }
+      body.printing-idea #tab-generator {
+        display: block !important;
+      }
+      body.printing-idea #generator-controls,
+      body.printing-idea #idea-bank-section,
+      body.printing-idea #idea-actions-bar {
+        display: none !important;
+      }
+      body.printing-idea #generated-idea-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="no-print" aria-live="polite"></div>
+
+  <!-- Top Institutional Header Bar -->
+  <header class="bg-navy text-white shadow-md no-print sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <!-- NRIIMS Institutional Logo -->
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white border border-gold/60 shadow-sm p-1 flex items-center justify-center shrink-0">
+            <img src="nriims-logo.png" alt="NRIIMS Logo" class="w-full h-full object-contain" />
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-semibold tracking-wider uppercase text-gold bg-white/10 px-2 py-0.5 rounded">NRIIMS Visakhapatnam • Statewide Academic Portal</span>
+              <span class="text-xs text-slate-300">Ref: ICMR/IDC/EPMS/CallforProposal/2026</span>
+            </div>
+            <h1 class="serif-heading text-lg sm:text-xl lg:text-2xl font-bold tracking-tight mt-0.5">
+              ICMR 2027 Extramural Grants Hub
+            </h1>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Compact Header Countdown -->
+          <div class="bg-navy-dark/80 border border-white/15 rounded-lg px-3 py-1.5 text-xs">
+            <span class="text-slate-300 block">Deadline: 20 Jan 2027, 17:00 IST</span>
+            <span id="header-countdown" class="font-bold text-gold text-sm tracking-wide">Loading...</span>
+          </div>
+          <!-- External ePMS Portal Link -->
+          <a href="https://epms.icmr.org.in" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-navy-dark font-bold text-sm px-4 py-2.5 rounded-lg shadow transition">
+            <span>ICMR e-PMS Portal</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-navy-dark border-t border-white/10" aria-label="Primary sections">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-1 overflow-x-auto no-scrollbar py-1.5" role="tablist">
+          <button onclick="switchTab('overview')" data-tab="overview" role="tab" aria-selected="true" aria-controls="tab-overview"
+                  class="nav-tab active shrink-0 px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 bg-white text-navy">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            Overview &amp; Tracks
+          </button>
+          <button onclick="switchTab('generator')" data-tab="generator" role="tab" aria-selected="false" aria-controls="tab-generator"
+                  class="nav-tab shrink-0 px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-slate-200 hover:bg-white/10">
+            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            Idea Generator
+            <span id="nav-idea-badge" class="hidden text-[10px] font-bold bg-gold text-navy-dark px-1.5 py-0.5 rounded-full">0</span>
+          </button>
+          <button onclick="switchTab('priorities')" data-tab="priorities" role="tab" aria-selected="false" aria-controls="tab-priorities"
+                  class="nav-tab shrink-0 px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-slate-200 hover:bg-white/10">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            4 Ds &amp; Priority Areas
+          </button>
+          <button onclick="switchTab('rubric')" data-tab="rubric" role="tab" aria-selected="false" aria-controls="tab-rubric"
+                  class="nav-tab shrink-0 px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-slate-200 hover:bg-white/10">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+            Rubric &amp; Checklist
+            <span id="nav-checklist-badge" class="text-[10px] font-bold bg-white/15 text-white px-1.5 py-0.5 rounded-full">0%</span>
+          </button>
+          <button onclick="switchTab('call-letter')" data-tab="call-letter" role="tab" aria-selected="false" aria-controls="tab-call-letter"
+                  class="nav-tab shrink-0 px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-slate-200 hover:bg-white/10">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Official Call Letter
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: OVERVIEW & GRANT TRACKS                            -->
+    <!-- ========================================================= -->
+    <section id="tab-overview" role="tabpanel" class="tab-panel active space-y-8">
+      <!-- Live Countdown Hero Banner -->
+      <div class="bg-gradient-to-r from-navy via-navy-light to-steel rounded-2xl p-6 sm:p-8 text-white shadow-lg border border-navy-dark/20">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-gold text-navy-dark px-3 py-1 rounded-full">
+              <span class="w-2 h-2 rounded-full bg-emerald-700 animate-pulse"></span>
+              Submission Window Open: 20 Nov 2026 – 20 Jan 2027
+            </span>
+            <h2 class="serif-heading text-2xl sm:text-3xl font-bold leading-tight">
+              Investigator-Initiated Extramural Grants 2027
+            </h2>
+            <p class="text-slate-200 text-sm sm:text-base">
+              Empowering faculty at NRIIMS and medical/allied health institutions across Andhra Pradesh to conceptualize high-impact, multidisciplinary health research proposals.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button onclick="switchTab('generator')" class="bg-gold hover:bg-gold-dark text-navy-dark font-bold text-sm px-5 py-2.5 rounded-lg shadow transition inline-flex items-center gap-2">
+                <span>Generate a Grant Idea Now</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </button>
+              <button onclick="switchTab('priorities')" class="bg-white/15 hover:bg-white/25 text-white font-semibold text-sm px-4 py-2.5 rounded-lg border border-white/25 transition">
+                Explore 48 Priority Areas
+              </button>
+              <button onclick="switchTab('call-letter')" class="bg-white/10 hover:bg-white/20 text-white font-semibold text-sm px-4 py-2.5 rounded-lg border border-white/20 transition">
+                Official Call Letter
+              </button>
+            </div>
+          </div>
+
+          <!-- Countdown Boxes -->
+          <div class="bg-navy-dark/60 backdrop-blur rounded-xl p-4 sm:p-5 border border-white/15 shrink-0">
+            <p class="text-xs uppercase tracking-wider text-gold font-semibold text-center mb-3">
+              Time Remaining Until 20 Jan 2027, 17:00 IST
+            </p>
+            <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center">
+              <div class="bg-white/10 rounded-lg px-3 py-2 min-w-[64px]">
+                <div id="cd-days" class="text-2xl sm:text-3xl font-extrabold text-white">--</div>
+                <div class="text-[11px] uppercase text-slate-300 mt-0.5">Days</div>
+              </div>
+              <div class="bg-white/10 rounded-lg px-3 py-2 min-w-[64px]">
+                <div id="cd-hours" class="text-2xl sm:text-3xl font-extrabold text-white">--</div>
+                <div class="text-[11px] uppercase text-slate-300 mt-0.5">Hours</div>
+              </div>
+              <div class="bg-white/10 rounded-lg px-3 py-2 min-w-[64px]">
+                <div id="cd-mins" class="text-2xl sm:text-3xl font-extrabold text-white">--</div>
+                <div class="text-[11px] uppercase text-slate-300 mt-0.5">Mins</div>
+              </div>
+              <div class="bg-white/10 rounded-lg px-3 py-2 min-w-[64px]">
+                <div id="cd-secs" class="text-2xl sm:text-3xl font-extrabold text-gold">--</div>
+                <div class="text-[11px] uppercase text-slate-300 mt-0.5">Secs</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Side-by-Side Grant Track Cards -->
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="serif-heading text-xl font-bold text-navy">2027 ICMR Grant Tracks Comparison</h3>
+          <span class="text-xs font-medium text-slate-500">Online submission only via <a href="https://epms.icmr.org.in" target="_blank" rel="noopener noreferrer" class="text-steel underline hover:text-navy">epms.icmr.org.in</a></span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Small Grant Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+            <div class="bg-steel-light border-b border-steel/20 px-6 py-4 flex items-center justify-between">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-steel">Track 1 • Small Extramural</span>
+                <h4 class="serif-heading text-lg font-bold text-navy mt-0.5">ICMR "ANVESHAN" Grants 2027</h4>
+              </div>
+              <span class="bg-navy text-white text-xs font-bold px-3 py-1 rounded-full shrink-0">Up to 3 Years</span>
+            </div>
+            <div class="p-6 space-y-4 flex-1">
+              <div class="flex items-baseline gap-2">
+                <span class="text-2xl sm:text-3xl font-extrabold text-navy">₹10 Lakhs – &lt; ₹2 Crores</span>
+              </div>
+              <ul class="space-y-2.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2">
+                  <span class="text-steel font-bold mt-0.5">•</span>
+                  <span><strong>Duration:</strong> Maximum 3 years (+ up to 6 months preparatory period at no extra cost).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-steel font-bold mt-0.5">•</span>
+                  <span><strong>Best Fit:</strong> Focused single- or two-centre studies, proof-of-concept, pilot diagnostics, targeted clinical or educational interventions.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-steel font-bold mt-0.5">•</span>
+                  <span><strong>Over-arching Areas:</strong> Includes Medical Education, Nursing, Oral Health, Climate Change*, Ageing, Disability, and <strong>Physiotherapy</strong>.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-between items-center">
+              <span class="text-xs text-slate-500">Ideal for departmental &amp; pilot teams</span>
+              <button onclick="prefillAndGoToGenerator('Small')" class="text-sm font-bold text-steel hover:text-navy transition">
+                Generate Small Grant Idea →
+              </button>
+            </div>
+          </div>
+
+          <!-- Intermediate Grant Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+            <div class="bg-gold-light border-b border-gold/30 px-6 py-4 flex items-center justify-between">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-gold-dark">Track 2 • Intermediate Extramural</span>
+                <h4 class="serif-heading text-lg font-bold text-navy mt-0.5">ICMR "NISCHAYAK ANVESHAN" 2027</h4>
+              </div>
+              <span class="bg-gold text-navy-dark text-xs font-bold px-3 py-1 rounded-full shrink-0">Up to 4 Years</span>
+            </div>
+            <div class="p-6 space-y-4 flex-1">
+              <div class="flex items-baseline gap-2">
+                <span class="text-2xl sm:text-3xl font-extrabold text-navy">₹2 Crores – &lt; ₹8 Crores</span>
+              </div>
+              <ul class="space-y-2.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2">
+                  <span class="text-gold-dark font-bold mt-0.5">•</span>
+                  <span><strong>Duration:</strong> Maximum 4 years (+ up to 6 months preparatory period at no extra cost).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-gold-dark font-bold mt-0.5">•</span>
+                  <span><strong>Best Fit:</strong> Large multicentre, statewide Andhra Pradesh collaborative networks, Phase 2/3 trials, or district-level implementation scale-up.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-gold-dark font-bold mt-0.5">•</span>
+                  <span><strong>Caution:</strong> Do <em>not</em> submit similar projects to both Small and Intermediate tracks—the Intermediate proposal will be rejected without review.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-between items-center">
+              <span class="text-xs text-slate-500">Ideal for multicentre &amp; statewide consortia</span>
+              <button onclick="prefillAndGoToGenerator('Intermediate')" class="text-sm font-bold text-gold-dark hover:text-navy transition">
+                Generate Intermediate Idea →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Timeline & Eligibility Self-Check Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Interactive Timeline -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="serif-heading text-lg font-bold text-navy">Ideation-to-Award Roadmap</h3>
+              <p class="text-xs text-slate-500">Click any milestone for actionable faculty guidance.</p>
+            </div>
+            <span class="text-xs font-semibold bg-steel-light text-steel px-2.5 py-1 rounded-full">ICMR + NRIIMS Internal</span>
+          </div>
+          <ol id="roadmap-list" class="relative border-l-2 border-slate-200 ml-3 space-y-3">
+            <!-- Populated dynamically with interactive expandable details -->
+          </ol>
+        </div>
+
+        <!-- Quick Eligibility Self-Check Widget -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="serif-heading text-lg font-bold text-navy mb-1">Quick Eligibility Self-Check</h3>
+            <p class="text-xs text-slate-500 mb-5">Toggle your current status to see exact ICMR compliance requirements.</p>
+
+            <div class="space-y-4">
+              <!-- Question 1 -->
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <label class="block text-xs font-bold uppercase tracking-wider text-navy mb-2">1. Your Employment Type</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="setEligibility('employment', 'regular')" id="elig-emp-regular"
+                          class="px-3 py-2 rounded-lg text-xs font-bold bg-navy text-white transition">Regular Faculty</button>
+                  <button type="button" onclick="setEligibility('employment', 'contractual')" id="elig-emp-contractual"
+                          class="px-3 py-2 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 transition">Contractual / Temp</button>
+                </div>
+              </div>
+
+              <!-- Question 2 -->
+              <label class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3 cursor-pointer">
+                <div>
+                  <div class="text-sm font-semibold text-navy">Regular Co-PI from own institute?</div>
+                  <div class="text-xs text-slate-500">At least 1 Co-PI from PI's institute is mandatory.</div>
+                </div>
+                <input type="checkbox" id="elig-copi" checked onchange="evaluateEligibility()"
+                       class="w-5 h-5 accent-navy rounded cursor-pointer shrink-0" />
+              </label>
+
+              <!-- Question 3 -->
+              <label class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3 cursor-pointer">
+                <div>
+                  <div class="text-sm font-semibold text-navy">Ongoing ICMR grants ≤ 5 &amp; ≤ ₹25 Cr?</div>
+                  <div class="text-xs text-slate-500">PI cap across all active ICMR extramural projects.</div>
+                </div>
+                <input type="checkbox" id="elig-cap" checked onchange="evaluateEligibility()"
+                       class="w-5 h-5 accent-navy rounded cursor-pointer shrink-0" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Dynamic Result Box -->
+          <div id="eligibility-result" class="mt-5 p-4 rounded-xl border text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: AI RESEARCH IDEA GENERATOR                         -->
+    <!-- ========================================================= -->
+    <section id="tab-generator" role="tabpanel" class="tab-panel space-y-6">
+      <!-- Generator Controls Panel -->
+      <div id="generator-controls" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="engine-mode-badge" class="text-xs font-bold uppercase tracking-wider text-gold-dark bg-gold-light px-2.5 py-1 rounded-full">
+                Smart Concept Synthesis Engine
+              </span>
+              <span class="text-xs text-slate-500">Instant offline synthesis + optional Gemini API</span>
+            </div>
+            <h2 class="serif-heading text-2xl font-bold text-navy mt-2">ICMR Research Idea Generator</h2>
+            <p class="text-sm text-slate-600 mt-1">Generate a structured, ICMR Part-A aligned Concept Note tailored to your department, grant track, and Table 1 priority area.</p>
+          </div>
+
+          <!-- Optional Gemini API Config Toggle -->
+          <button type="button" onclick="toggleApiConfig()"
+                  class="self-start lg:self-center inline-flex items-center gap-2 text-xs font-semibold px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-navy transition shrink-0">
+            <svg class="w-4 h-4 text-steel" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+            <span id="api-toggle-label">Configure Gemini API Key (Optional)</span>
+          </button>
+        </div>
+
+        <!-- Collapsible Gemini API Key Drawer -->
+        <div id="api-config-drawer" class="hidden mb-6 p-4 rounded-xl bg-steel-light/60 border border-steel/25 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-navy">Optional Live Gemini API Integration</h3>
+              <p class="text-xs text-slate-600">Without a key, the built-in Smart Concept Engine works instantly offline. Add your Google AI Studio key to generate custom AI drafts via Gemini.</p>
+            </div>
+            <span id="api-status-pill" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 self-start">Offline Engine Active</span>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="password" id="gemini-api-key-input" placeholder="Paste Gemini API key (AIza...) — stored only in your browser"
+                   class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-steel" />
+            <select id="gemini-model-select" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-steel">
+              <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+              <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+              <option value="gemini-3-flash-preview">gemini-3-flash-preview</option>
+            </select>
+            <button type="button" onclick="saveApiKey()" class="px-4 py-2 rounded-lg text-xs font-bold bg-navy text-white hover:bg-navy-dark transition">Save Key</button>
+            <button type="button" onclick="clearApiKey()" class="px-3 py-2 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">Use Offline</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Free-text Topic Input -->
+          <div class="md:col-span-2 lg:col-span-4">
+            <label for="gen-topic" class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5">
+              Clinical Problem, Topic, or Area of Interest <span class="text-slate-400 font-normal normal-case">(Optional — leave blank for surprise high-priority ideas)</span>
+            </label>
+            <input type="text" id="gen-topic"
+                   placeholder="e.g., Point-of-care screening for gestational diabetes in tribal Visakhapatnam, or AMR stewardship in ICU sepsis..."
+                   class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-steel focus:border-steel" />
+            <!-- Quick Sample Topic Chips -->
+            <div class="mt-2 flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-semibold text-slate-500 mr-1">Quick examples:</span>
+              <button type="button" onclick="applySampleTopic('Point-of-care screening for anaemia and sickle cell trait in tribal adolescent girls of Alluri Sitharama Raju district', 'Community Medicine', 'Delivery', 'Anaemia in women and children')"
+                      class="text-[11px] px-2.5 py-1 rounded-full bg-slate-100 hover:bg-steel-light text-slate-700 hover:text-navy transition">Tribal Adolescent Anaemia</button>
+              <button type="button" onclick="applySampleTopic('Rapid phenotypic &amp; genotypic AMR stewardship bundle in tertiary ICU sepsis patients', 'Microbiology', 'Development', 'Antimicrobial resistance (AMR)')"
+                      class="text-[11px] px-2.5 py-1 rounded-full bg-slate-100 hover:bg-steel-light text-slate-700 hover:text-navy transition">ICU AMR Stewardship</button>
+              <button type="button" onclick="applySampleTopic('Heat-stress and outdoor occupational kidney injury surveillance in coastal Andhra Pradesh', 'General Medicine', 'Descriptive', 'Climate change - environmental risk factors &amp; health impact')"
+                      class="text-[11px] px-2.5 py-1 rounded-full bg-slate-100 hover:bg-steel-light text-slate-700 hover:text-navy transition">Heat Stress &amp; CKD</button>
+              <button type="button" onclick="applySampleTopic('Home-based telerehabilitation protocol for post-stroke motor recovery in rural PHCs', 'Physiotherapy', 'Delivery', 'Physiotherapy (Small Grants)')"
+                      class="text-[11px] px-2.5 py-1 rounded-full bg-slate-100 hover:bg-steel-light text-slate-700 hover:text-navy transition">Stroke Telerehab</button>
+            </div>
+          </div>
+
+          <!-- Department / Specialty -->
+          <div>
+            <label for="gen-dept" class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5">Department / Specialty</label>
+            <select id="gen-dept" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-steel">
+              <option value="Community Medicine">Community Medicine</option>
+              <option value="General Medicine">General Medicine</option>
+              <option value="Microbiology">Microbiology</option>
+              <option value="Pharmacology">Pharmacology</option>
+              <option value="Pediatrics">Pediatrics</option>
+              <option value="OBGYN">OBGYN</option>
+              <option value="Surgery">Surgery</option>
+              <option value="Pathology">Pathology</option>
+              <option value="Biochemistry">Biochemistry</option>
+              <option value="Psychiatry">Psychiatry</option>
+              <option value="Medical Education">Medical Education</option>
+              <option value="Nursing">Nursing</option>
+              <option value="Physiotherapy">Physiotherapy</option>
+              <option value="Public Health">Public Health</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <!-- Grant Track -->
+          <div>
+            <label for="gen-track" class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5">Grant Track</label>
+            <select id="gen-track" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-steel transition">
+              <option value="Small">Small ANVESHAN (₹10L – &lt;₹2Cr, 3 yrs)</option>
+              <option value="Intermediate">Intermediate NISCHAYAK (₹2Cr – &lt;₹8Cr, 4 yrs)</option>
+            </select>
+          </div>
+
+          <!-- Research Type (4 Ds) -->
+          <div>
+            <label for="gen-4d" class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5">Research Type (4 Ds)</label>
+            <select id="gen-4d" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-steel transition">
+              <option value="Any">Any (Auto-Select Best Fit)</option>
+              <option value="Discovery">Discovery Research</option>
+              <option value="Development">Development Research</option>
+              <option value="Delivery">Delivery (Implementation) Research</option>
+              <option value="Descriptive">Descriptive Research</option>
+            </select>
+          </div>
+
+          <!-- Priority Area (Table 1) -->
+          <div>
+            <label for="gen-priority" class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5">Priority Area (Table 1)</label>
+            <select id="gen-priority" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-steel transition">
+              <!-- Populated dynamically via JS from PRIORITY_AREAS -->
+            </select>
+          </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <button id="btn-generate" onclick="generateResearchIdea(false)"
+                  class="bg-navy hover:bg-navy-dark text-white font-bold text-sm px-6 py-3 rounded-xl shadow transition inline-flex items-center gap-2 disabled:opacity-60">
+            <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <span>Generate Grant Idea</span>
+          </button>
+          <button id="btn-surprise" onclick="generateResearchIdea(true)"
+                  class="bg-gold-light hover:bg-gold/25 text-navy font-bold text-sm px-5 py-3 rounded-xl border border-gold/50 transition inline-flex items-center gap-2 disabled:opacity-60">
+            <span>Surprise Me (High-Priority *)</span>
+          </button>
+          <span class="text-xs text-slate-500 lg:ml-auto">
+            Note: ICMR Part-A Item 14 requires disclosing any AI tools used in proposal drafting.
+          </span>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div id="generator-loading" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3 shadow-sm">
+        <div class="w-10 h-10 border-4 border-steel border-t-transparent rounded-full animate-spin mx-auto"></div>
+        <h3 class="serif-heading text-lg font-bold text-navy">Drafting Your ICMR Part-A Concept Note...</h3>
+        <p class="text-sm text-slate-500">Aligning objectives, methodology, and deliverables with the 2027 ICMR 100-mark rubric.</p>
+      </div>
+
+      <!-- Generated Concept Note Output Card -->
+      <div id="generated-idea-card" class="hidden bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden">
+        <!-- Action Bar -->
+        <div id="idea-actions-bar" class="bg-slate-50 border-b border-slate-200 px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-navy">Generated ICMR Part-A Concept Note</span>
+            <span id="idea-source-tag" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-steel-light text-steel"></span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="copyCurrentIdea()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 hover:bg-slate-100 text-navy transition">
+              Copy Text
+            </button>
+            <button onclick="downloadCurrentIdeaMarkdown()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 hover:bg-slate-100 text-navy transition">
+              Download .md
+            </button>
+            <button onclick="saveCurrentIdea()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-steel text-white hover:bg-navy transition">
+              Save to Idea Bank
+            </button>
+            <button onclick="printCurrentIdea()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy text-white hover:bg-navy-dark transition">
+              Print Idea
+            </button>
+          </div>
+        </div>
+
+        <!-- Concept Note Body -->
+        <div id="idea-content-body" class="p-6 sm:p-8 space-y-6">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Mandatory AI Disclosure Reminder -->
+        <div class="bg-amber-50 border-t border-amber-200 px-6 py-3 text-xs text-amber-900 flex items-start gap-2">
+          <strong class="shrink-0">ICMR Part-A Item 14 Reminder:</strong>
+          <span>When submitting on e-PMS, you must declare whether AI tools were used to assist in writing/ideating your proposal and specify the component and extent of use. Remember to keep Part-A strictly blinded (zero PI or institute names).</span>
+        </div>
+      </div>
+
+      <!-- Saved Idea Bank -->
+      <div id="idea-bank-section" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="serif-heading text-lg font-bold text-navy">Saved Idea Bank</h3>
+            <p class="text-xs text-slate-500">Stored locally in your browser so you can compare and refine multiple concepts.</p>
+          </div>
+          <span id="idea-bank-count" class="text-xs font-bold bg-steel-light text-steel px-3 py-1 rounded-full">0 Saved</span>
+        </div>
+        <div id="idea-bank-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: 4 Ds & SEARCHABLE PRIORITY AREAS (TABLE 1)         -->
+    <!-- ========================================================= -->
+    <section id="tab-priorities" role="tabpanel" class="tab-panel space-y-8">
+      <!-- The 4 Ds of Research -->
+      <div>
+        <h2 class="serif-heading text-2xl font-bold text-navy mb-4">The "4 Ds" of ICMR Extramural Research</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-wider bg-navy text-white px-2.5 py-1 rounded">1. Discovery</span>
+              <h3 class="font-bold text-navy text-base mt-3 mb-2">Proof-of-Concept &amp; Preclinical</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Novel biomarkers, antibodies, vaccine candidates, drug targets, phyto-pharmaceuticals, organoids, organ-on-chip, biomaterials, genomic medicine, AI-ML for drug/biomarker discovery, biosensors, and 3D-printed medical materials.
+              </p>
+            </div>
+            <button onclick="jumpFrom4D('Discovery')" class="mt-4 text-xs font-bold text-steel hover:text-navy text-left">Ideate in Discovery →</button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-wider bg-steel text-white px-2.5 py-1 rounded">2. Development</span>
+              <h3 class="font-bold text-navy text-base mt-3 mb-2">Interventions &amp; Clinical Trials</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Screening, diagnosis, prevention, or treatment interventions; making tools simpler, safer, or more affordable. Point-of-care &amp; molecular diagnostics, medical devices, AI/ML predictive models, Phase 1 &amp; Phase 2/3 clinical trials.
+              </p>
+            </div>
+            <button onclick="jumpFrom4D('Development')" class="mt-4 text-xs font-bold text-steel hover:text-navy text-left">Ideate in Development →</button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-wider bg-gold text-navy-dark px-2.5 py-1 rounded">3. Delivery</span>
+              <h3 class="font-bold text-navy text-base mt-3 mb-2">Implementation Research</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Overcoming barriers to deliver effective interventions: scaling national health programmes, optimizing Ayushman Arogya Mandir, single-digit neonatal mortality, and reducing mental health treatment gaps.
+              </p>
+              <a href="https://www.youtube.com/watch?v=0Z8moYB7GIE&list=PL_GXps5ledc3YdW_7vE9HjEdyn1BHjsMU" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1 mt-2 text-xs font-semibold text-red-700 hover:underline">
+                Watch ICMR Delivery Webinars ↗
+              </a>
+            </div>
+            <button onclick="jumpFrom4D('Delivery')" class="mt-4 text-xs font-bold text-steel hover:text-navy text-left">Ideate in Delivery →</button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-wider bg-slate-700 text-white px-2.5 py-1 rounded">4. Descriptive</span>
+              <h3 class="font-bold text-navy text-base mt-3 mb-2">Burden &amp; Risk Factors</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Understanding disease burden, risk factors, determinants, and pathogenesis where decision-making data is lacking (e.g., long-term air pollution &amp; pregnancy outcomes, PCV vaccination impact &amp; pneumococcal diversity).
+              </p>
+            </div>
+            <button onclick="jumpFrom4D('Descriptive')" class="mt-4 text-xs font-bold text-steel hover:text-navy text-left">Ideate in Descriptive →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Searchable Table 1 Explorer -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="serif-heading text-xl font-bold text-navy">ICMR Table 1 Priority Diseases &amp; Conditions</h3>
+              <span id="priority-count-badge" class="text-xs font-bold bg-steel-light text-steel px-2.5 py-0.5 rounded-full">48 areas</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">Click any condition chip to jump directly to the Idea Generator with that priority area pre-selected.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <input type="text" id="priority-search" oninput="renderPriorityGrid()"
+                   placeholder="Search conditions (e.g., Anaemia, Cancer, TB)..."
+                   class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-steel" />
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-navy bg-gold-light border border-gold/50 px-3 py-2 rounded-xl cursor-pointer select-none">
+              <input type="checkbox" id="priority-high-only" onchange="renderPriorityGrid()" class="accent-gold-dark w-4 h-4" />
+              <span>High-Priority (*) Only</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-2 mb-5" id="priority-cat-pills">
+          <button onclick="setPriorityCategory('All')" data-cat="All" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-navy text-white transition">All Categories</button>
+          <button onclick="setPriorityCategory('Communicable')" data-cat="Communicable" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Communicable Diseases</button>
+          <button onclick="setPriorityCategory('NCD')" data-cat="NCD" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Non-Communicable Diseases</button>
+          <button onclick="setPriorityCategory('RMNCH')" data-cat="RMNCH" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">RMNCH + Nutrition</button>
+          <button onclick="setPriorityCategory('Overarching')" data-cat="Overarching" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Over-arching Areas</button>
+        </div>
+
+        <!-- Dynamic Priority Chips Grid -->
+        <div id="priority-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: 100-MARK REVIEW RUBRIC & SUBMISSION CHECKLIST      -->
+    <!-- ========================================================= -->
+    <section id="tab-rubric" role="tabpanel" class="tab-panel space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 100-Mark Review Rubric + Self-Score Simulator -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="serif-heading text-xl font-bold text-navy">100-Mark Review Rubric</h2>
+              <p class="text-xs text-slate-500 mt-1">Each proposal is scored independently by two domain experts. Design backwards from these weights:</p>
+            </div>
+            <button type="button" onclick="toggleScoreSimulator()" id="sim-toggle-btn"
+                    class="shrink-0 text-xs font-bold px-3 py-1.5 rounded-lg bg-steel-light text-steel hover:bg-navy hover:text-white transition">
+              Self-Score Mode
+            </button>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-sm font-bold text-navy mb-1">
+                <span>Methodology &amp; Study Design</span>
+                <span id="score-label-meth">30 Marks</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                <div id="bar-meth" class="bg-navy h-3 rounded-full transition-all" style="width: 100%"></div>
+              </div>
+              <input type="range" min="0" max="30" value="24" oninput="updateSimulatedScore()" id="slider-meth"
+                     class="rubric-slider hidden w-full mt-2 cursor-pointer" aria-label="Methodology score out of 30" />
+              <p class="text-xs text-slate-500 mt-1">Are study methods, sample size, and analysis appropriate to achieve objectives?</p>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-bold text-navy mb-1">
+                <span>Background &amp; Rationale</span>
+                <span id="score-label-rat">20 Marks</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                <div id="bar-rat" class="bg-steel h-3 rounded-full transition-all" style="width: 67%"></div>
+              </div>
+              <input type="range" min="0" max="20" value="16" oninput="updateSimulatedScore()" id="slider-rat"
+                     class="rubric-slider hidden w-full mt-2 cursor-pointer" aria-label="Background and rationale score out of 20" />
+              <p class="text-xs text-slate-500 mt-1">Is the project likely to solve a priority health problem?</p>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-bold text-navy mb-1">
+                <span>Possible Health Impact</span>
+                <span id="score-label-imp">20 Marks</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                <div id="bar-imp" class="bg-steel h-3 rounded-full transition-all" style="width: 67%"></div>
+              </div>
+              <input type="range" min="0" max="20" value="16" oninput="updateSimulatedScore()" id="slider-imp"
+                     class="rubric-slider hidden w-full mt-2 cursor-pointer" aria-label="Health impact score out of 20" />
+              <p class="text-xs text-slate-500 mt-1">Is it likely to have measurable impact on public health or clinical outcomes?</p>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-bold text-navy mb-1">
+                <span>Novelty / Innovation</span>
+                <span id="score-label-nov">15 Marks</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                <div id="bar-nov" class="bg-gold h-3 rounded-full transition-all" style="width: 50%"></div>
+              </div>
+              <input type="range" min="0" max="15" value="12" oninput="updateSimulatedScore()" id="slider-nov"
+                     class="rubric-slider hidden w-full mt-2 cursor-pointer" aria-label="Novelty score out of 15" />
+              <p class="text-xs text-slate-500 mt-1">Is the study developing or testing a genuinely new idea?</p>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-bold text-navy mb-1">
+                <span>Implementation Strategy &amp; Milestones</span>
+                <span id="score-label-impl">15 Marks</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                <div id="bar-impl" class="bg-gold h-3 rounded-full transition-all" style="width: 50%"></div>
+              </div>
+              <input type="range" min="0" max="15" value="12" oninput="updateSimulatedScore()" id="slider-impl"
+                     class="rubric-slider hidden w-full mt-2 cursor-pointer" aria-label="Implementation strategy score out of 15" />
+              <p class="text-xs text-slate-500 mt-1">Is the study feasible in a timely manner with clear Gantt/PERT milestones?</p>
+            </div>
+          </div>
+
+          <!-- Simulated Score Readout -->
+          <div id="sim-score-box" class="hidden rounded-xl border border-navy/20 bg-steel-light/70 p-4 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-navy">Draft Self-Assessment</span>
+              <span id="sim-total-badge" class="text-base font-extrabold text-navy">80 / 100</span>
+            </div>
+            <p id="sim-verdict" class="text-xs text-slate-700"></p>
+          </div>
+
+          <!-- Critical Rules Warning Box -->
+          <div class="bg-red-50 border border-red-200 rounded-xl p-4 space-y-2">
+            <h3 class="text-sm font-bold text-red-900">Critical ICMR Compliance Rules</h3>
+            <ul class="text-xs text-red-800 space-y-1.5 list-disc pl-4">
+              <li><strong>No Cross-Track Duplicates:</strong> Submitting similar projects to both Small and Intermediate grants causes the Intermediate proposal to be rejected without review.</li>
+              <li><strong>Mandatory Co-PI:</strong> At least one Co-PI from the PI's own institute is mandatory.</li>
+              <li><strong>Blinded Part-A:</strong> Zero personally identifiable PI or institute names in Part-A.</li>
+              <li><strong>Official Query Contacts:</strong> Technical portal issues: <a href="mailto:po.epms@icmr.gov.in" class="underline font-semibold">po.epms@icmr.gov.in</a> | Call queries: <a href="mailto:sidhartha.g@icmr.gov.in" class="underline font-semibold">sidhartha.g@icmr.gov.in</a>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Proposal Readiness Checklist -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="serif-heading text-xl font-bold text-navy">Proposal Readiness Checklist</h2>
+              <p class="text-xs text-slate-500">Progress is automatically saved in your browser.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="checklist-pct" class="text-sm font-extrabold text-navy bg-gold-light border border-gold/40 px-3 py-1 rounded-full">0% Ready</span>
+              <button onclick="toggleChecklistFilter()" id="checklist-filter-btn" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Show Remaining</button>
+              <button onclick="copyChecklistSummary()" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Copy Status</button>
+              <button onclick="resetChecklist()" class="text-xs font-semibold text-slate-500 hover:text-red-600 px-2 py-1 transition">Reset</button>
+            </div>
+          </div>
+
+          <!-- Live Progress Bar -->
+          <div class="w-full bg-slate-100 rounded-full h-2.5 mb-6 overflow-hidden">
+            <div id="checklist-bar" class="bg-emerald-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <div id="checklist-container" class="space-y-5">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: OFFICIAL CALL LETTER & PRINTABLE VIEW              -->
+    <!-- ========================================================= -->
+    <section id="tab-call-letter" role="tabpanel" class="tab-panel space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+        <div>
+          <h2 class="serif-heading text-xl font-bold text-navy">Official Circular &amp; Statewide Call Letter</h2>
+          <p class="text-xs text-slate-500">Print-ready A4 format with institutional header and dual-signature footer.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="toggleLetterCustomizer()" class="bg-white border border-slate-300 hover:bg-slate-100 text-navy font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
+            Customize Institution
+          </button>
+          <button onclick="printCallLetter()" class="bg-navy hover:bg-navy-dark text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow transition inline-flex items-center gap-2">
+            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span>Print / Save as PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Partner Institution Customizer -->
+      <div id="letter-customizer" class="hidden no-print bg-white rounded-2xl border border-slate-200 p-4 max-w-4xl mx-auto space-y-3 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-navy">Partner Institution Letterhead Customizer</span>
+          <button onclick="resetLetterInstitution()" class="text-xs font-semibold text-steel hover:underline">Reset to NRIIMS Default</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Institution Name</label>
+            <input type="text" id="cust-inst-name" value="NRI Institute of Medical Sciences (NRIIMS), Visakhapatnam" oninput="applyLetterCustomization()"
+                   class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Left Signatory</label>
+            <input type="text" id="cust-sig-left" value="Research Committee, NRIIMS" oninput="applyLetterCustomization()"
+                   class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Right Signatory</label>
+            <input type="text" id="cust-sig-right" value="Principal, NRIIMS" oninput="applyLetterCustomization()"
+                   class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Formal Call Letter Sheet -->
+      <article id="call-letter-sheet" class="bg-white rounded-2xl border border-slate-200 shadow-md p-6 sm:p-10 max-w-4xl mx-auto">
+        <!-- Letterhead -->
+        <div class="border-t-4 border-navy border-b-2 border-b-gold py-4 mb-6">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+            <img src="nriims-logo.png" alt="NRIIMS Logo" class="w-16 h-16 sm:w-20 sm:h-20 object-contain shrink-0" />
+            <div class="flex-1">
+              <p class="text-xs font-bold uppercase tracking-widest text-steel">
+                <span id="letter-header-inst">NRI Institute of Medical Sciences (NRIIMS), Visakhapatnam</span> • Statewide Faculty Outreach
+              </p>
+              <h1 class="serif-heading text-2xl sm:text-3xl font-bold text-navy mt-1">
+                Call for Investigator-Initiated Research Proposals: ICMR Extramural Grants 2027
+              </h1>
+              <p class="text-sm text-slate-600 mt-1">
+                ICMR Small ("ANVESHAN") &amp; Intermediate ("NISCHAYAK ANVESHAN") Grants — Ref: ICMR/IDC/EPMS/CallforProposal/2026
+              </p>
+            </div>
+          </div>
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-slate-50 border border-slate-200 rounded-lg p-3">
+            <div><strong>To:</strong> All Faculty of <span id="letter-to-inst">NRIIMS</span> &amp; Medical / Allied Health Institutions Across Andhra Pradesh</div>
+            <div class="sm:text-right font-bold text-red-700">Official Portal Deadline: 20 Jan 2027, 17:00 hrs IST</div>
+            <div><strong>Online Portal:</strong> https://epms.icmr.org.in</div>
+            <div class="sm:text-right"><strong>Submission Window:</strong> 20 Nov 2026 – 20 Jan 2027</div>
+          </div>
+        </div>
+
+        <!-- Body Copy -->
+        <div class="space-y-5 text-sm leading-relaxed text-slate-800">
+          <p class="serif-heading text-justify">
+            Dear Colleagues, The Indian Council of Medical Research (ICMR) has invited investigator-initiated research proposals for its 2027 Extramural Research Programme under the <strong>Small ("ANVESHAN")</strong> and <strong>Intermediate ("NISCHAYAK ANVESHAN")</strong> grant tracks. We strongly encourage all regular and contractual faculty members of <span id="letter-body-inst">NRIIMS</span> and partner institutions across Andhra Pradesh to develop innovative, multidisciplinary proposals addressing national and state health priorities.
+          </p>
+
+          <!-- Grant Tracks Table -->
+          <div>
+            <h3 class="font-bold text-navy text-base border-b border-steel pb-1 mb-2">1. Grant Tracks Summary</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs border-collapse border border-slate-300">
+                <thead>
+                  <tr class="bg-navy text-white">
+                    <th class="border border-navy p-2 text-left">Track</th>
+                    <th class="border border-navy p-2 text-left">Funding Range</th>
+                    <th class="border border-navy p-2 text-left">Max Duration</th>
+                    <th class="border border-navy p-2 text-left">Ideal Scope</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="border border-slate-300 p-2 font-bold text-navy">ICMR Small ("ANVESHAN")</td>
+                    <td class="border border-slate-300 p-2">₹10 Lakhs to &lt; ₹2 Crores</td>
+                    <td class="border border-slate-300 p-2">Up to 3 yrs (+ 6m prep)</td>
+                    <td class="border border-slate-300 p-2">Single/two-centre, proof-of-concept, pilot diagnostics</td>
+                  </tr>
+                  <tr class="bg-slate-50">
+                    <td class="border border-slate-300 p-2 font-bold text-navy">ICMR Intermediate ("NISCHAYAK ANVESHAN")</td>
+                    <td class="border border-slate-300 p-2">₹2 Crores to &lt; ₹8 Crores</td>
+                    <td class="border border-slate-300 p-2">Up to 4 yrs (+ 6m prep)</td>
+                    <td class="border border-slate-300 p-2">Multicentre, statewide networks, scale-up trials</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 4 Ds & Eligibility -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5">
+              <h4 class="font-bold text-navy text-sm mb-1.5">2. The 4 Ds of Research</h4>
+              <ul class="text-xs space-y-1 list-disc pl-4">
+                <li><strong>Discovery:</strong> Biomarkers, drug targets, AI-ML discovery, biosensors.</li>
+                <li><strong>Development:</strong> Point-of-care tests, devices, clinical trials.</li>
+                <li><strong>Delivery:</strong> Implementation research, Ayushman Arogya Mandir.</li>
+                <li><strong>Descriptive:</strong> Disease burden &amp; risk factors lacking data.</li>
+              </ul>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5">
+              <h4 class="font-bold text-navy text-sm mb-1.5">3. Eligibility &amp; 100-Mark Rubric</h4>
+              <p class="text-xs mb-1.5">Both <strong>regular</strong> and <strong>contractual faculty</strong> may apply as PI (contractual PIs need Head of Institute undertaking, ≥1 regular Co-PI, and no PI salary).</p>
+              <p class="text-xs"><strong>Scoring:</strong> Methodology (30), Rationale (20), Impact (20), Novelty (15), Feasibility &amp; Milestones (15).</p>
+            </div>
+          </div>
+
+          <!-- Internal Roadmap -->
+          <div>
+            <h3 class="font-bold text-navy text-base border-b border-steel pb-1 mb-2">4. Institutional Ideation-to-Submission Roadmap</h3>
+            <ul class="text-xs space-y-1.5 list-disc pl-5">
+              <li><strong>By 10 Dec 2026:</strong> Submit a 1-page Concept Note &amp; form inter-departmental or statewide Andhra Pradesh teams.</li>
+              <li><strong>15–22 Dec 2026:</strong> Institutional Peer-Review &amp; Methodology Clinic (aligning with the 100-mark rubric).</li>
+              <li><strong>By 05 Jan 2027:</strong> Complete Head of Institute undertakings, DSIR/recognition certificates, and AMA-format CVs.</li>
+              <li><strong>By 15 Jan 2027:</strong> Internal soft deadline to upload on <strong>https://epms.icmr.org.in</strong> ahead of the 20 Jan 2027 (17:00 IST) closure.</li>
+            </ul>
+          </div>
+
+          <p class="text-xs text-slate-600">
+            <strong>Official ICMR Queries:</strong> Technical portal queries: <strong>po.epms@icmr.gov.in</strong> | Call queries: <strong>sidhartha.g@icmr.gov.in</strong>.
+          </p>
+
+          <!-- Official Dual-Signature Block -->
+          <div class="pt-10 mt-8 border-t border-slate-200 flex items-end justify-between gap-4">
+            <div class="text-left">
+              <div class="border-t-2 border-navy pt-2 min-w-[180px] sm:min-w-[220px]">
+                <div id="letter-sig-left" class="font-bold text-navy text-sm">Research Committee, NRIIMS</div>
+                <div id="letter-sig-left-sub" class="text-xs text-slate-500">NRI Institute of Medical Sciences</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="border-t-2 border-navy pt-2 min-w-[180px] sm:min-w-[220px]">
+                <div id="letter-sig-right" class="font-bold text-navy text-sm">Principal, NRIIMS</div>
+                <div id="letter-sig-right-sub" class="text-xs text-slate-500">NRI Institute of Medical Sciences</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Persistent Institutional Footer -->
+  <footer class="bg-white border-t-2 border-navy mt-auto no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="text-left">
+        <div class="font-bold text-navy text-sm">Research Committee, NRIIMS</div>
+        <div class="text-xs text-slate-500">NRI Institute of Medical Sciences, Visakhapatnam</div>
+      </div>
+      <div class="text-xs text-slate-400 text-center">
+        ICMR Extramural Grants 2027 • Statewide Faculty Hub
+      </div>
+      <div class="text-right">
+        <div class="font-bold text-navy text-sm">Principal, NRIIMS</div>
+        <div class="text-xs text-slate-500">NRI Institute of Medical Sciences, Visakhapatnam</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT LOGIC                                          -->
+  <!-- ========================================================= -->
+  <script>
+    // =========================================================
+    // 1. DATA: ROADMAP, PRIORITY AREAS (TABLE 1) & CHECKLIST
+    // =========================================================
+    const ROADMAP_MILESTONES = [
+      {
+        date: "06 Nov 2026",
+        status: "Completed",
+        dotColor: "bg-emerald-500 ring-white",
+        labelColor: "text-emerald-700",
+        title: "Release of ICMR 2027 Call for Proposals",
+        summary: "Official call published under Ref: ICMR/IDC/EPMS/CallforProposal/2026.",
+        action: "Review Small (ANVESHAN) vs Intermediate (NISCHAYAK ANVESHAN) guidelines and confirm your PI eligibility status."
+      },
+      {
+        date: "20 Nov 2026",
+        status: "Active",
+        dotColor: "bg-emerald-500 ring-white",
+        labelColor: "text-emerald-700",
+        title: "ICMR e-PMS Portal Opens for Online Submissions",
+        summary: "Online registration and blinded Part-A / Part-B submission enabled.",
+        action: "Register PI and Co-PI profiles on https://epms.icmr.org.in early so institutional verification is never bottlenecked."
+      },
+      {
+        date: "By 10 Dec 2026",
+        status: "NRIIMS Target",
+        dotColor: "bg-gold ring-gold-light",
+        labelColor: "text-gold-dark",
+        title: "1-Page Concept Note & Statewide Team Matchmaking",
+        summary: "Select Grant Track + 4-D Category + Table 1 Priority Area and finalize Co-PIs.",
+        action: "Use the Idea Generator tab to draft your 1-page Concept Note and lock at least one regular Co-PI from your own institute."
+      },
+      {
+        date: "15–22 Dec 2026",
+        status: "NRIIMS Target",
+        dotColor: "bg-steel ring-white",
+        labelColor: "text-steel",
+        title: "Institutional Peer-Review & Methodology Clinic",
+        summary: "Review proposals against the 100-mark rubric (30 marks for Methodology).",
+        action: "Run the Self-Score Simulator in the Rubric tab; tighten sample size power calculations, blinding of Part-A, and Gantt/PERT milestones."
+      },
+      {
+        date: "05 Jan 2027",
+        status: "NRIIMS Target",
+        dotColor: "bg-steel ring-white",
+        labelColor: "text-steel",
+        title: "Admin, DSIR & Head of Institute Undertaking Clearance",
+        summary: "Obtain institutional endorsements, DSIR recognition docs, and AMA-format CVs.",
+        action: "Ensure contractual PIs attach the Head of Institute administrative/financial undertaking and confirm zero PI salary in the budget."
+      },
+      {
+        date: "15 Jan 2027",
+        status: "Internal Soft Deadline",
+        dotColor: "bg-amber-500 ring-white",
+        labelColor: "text-amber-700",
+        title: "Upload Complete Proposal 5 Days Early",
+        summary: "Avoid last-day e-PMS traffic spikes and missing supplementary PDF errors.",
+        action: "Verify Supplementary PDF is ≤ 10 MB, Part-A contains zero PI/institute names, and Item 14 AI disclosure is accurate."
+      },
+      {
+        date: "20 Jan 2027, 17:00 hrs IST",
+        status: "Hard Deadline",
+        dotColor: "bg-red-600 ring-red-100",
+        labelColor: "text-red-700",
+        title: "Official ICMR e-PMS Portal Closure",
+        summary: "Portal locks automatically at 17:00 IST; late submissions are not accepted.",
+        action: "Download final submitted PDF receipt from e-PMS and archive it with the Research Committee."
+      },
+      {
+        date: "Feb–Apr 2027 → Aug 2027",
+        status: "Tentative",
+        dotColor: "bg-slate-300 ring-white",
+        labelColor: "text-slate-500",
+        title: "Peer Review → Proposal Improvement (May–Jul) → Final Results",
+        summary: "Two-expert independent scoring followed by refinement window and award announcement.",
+        action: "Prepare responses to anticipated reviewer queries on feasibility, ethics clearances, and translational milestones."
+      }
+    ];
+
+    const PRIORITY_AREAS = [
+      // Communicable
+      { name: "One-health approach for infections of epidemic/pandemic potential", category: "Communicable", high: false },
+      { name: "Tuberculosis", category: "Communicable", high: false },
+      { name: "Antimicrobial resistance (AMR)", category: "Communicable", high: false },
+      { name: "Malaria", category: "Communicable", high: false },
+      { name: "Vector-borne diseases (other than malaria)", category: "Communicable", high: false },
+      { name: "Sexually Transmitted Infections (including HIV)", category: "Communicable", high: false },
+      { name: "Influenza and other Respiratory infections", category: "Communicable", high: false },
+      { name: "Gastrointestinal infections (including Hepatitis)", category: "Communicable", high: false },
+      { name: "Sepsis, meningitis, encephalitis", category: "Communicable", high: false },
+      { name: "Urinary infections", category: "Communicable", high: false },
+      { name: "Infections that may cause cancer", category: "Communicable", high: false },
+      // NCD
+      { name: "Cancer", category: "NCD", high: false },
+      { name: "Diabetes", category: "NCD", high: false },
+      { name: "Cardio-vascular diseases", category: "NCD", high: false },
+      { name: "Chronic respiratory illness", category: "NCD", high: true },
+      { name: "Neurological Disorders", category: "NCD", high: false },
+      { name: "Chronic kidney diseases", category: "NCD", high: false },
+      { name: "Common mental health disorders", category: "NCD", high: false },
+      { name: "Chronic Gastroenterological / Liver diseases", category: "NCD", high: false },
+      { name: "Trauma and Burns", category: "NCD", high: false },
+      { name: "Oral health problems", category: "NCD", high: false },
+      { name: "NCD risk factors (diet, physical activity, alcohol, tobacco)", category: "NCD", high: true },
+      { name: "Blood disorders (thalassemia, sickle cell, clotting)", category: "NCD", high: false },
+      { name: "Eye diseases", category: "NCD", high: false },
+      { name: "ENT conditions", category: "NCD", high: false },
+      { name: "Genetic diseases (especially inherited rare diseases)", category: "NCD", high: false },
+      // RMNCH+N
+      { name: "Preconception care", category: "RMNCH", high: false },
+      { name: "Antenatal Care", category: "RMNCH", high: false },
+      { name: "Intra and peri-partum care", category: "RMNCH", high: true },
+      { name: "Postnatal care", category: "RMNCH", high: false },
+      { name: "Preterm birth / low birth weight", category: "RMNCH", high: false },
+      { name: "Neonatal sepsis", category: "RMNCH", high: false },
+      { name: "Early child development", category: "RMNCH", high: false },
+      { name: "Childhood Malnutrition, Breastfeeding & complementary feeding", category: "RMNCH", high: true },
+      { name: "Anaemia in women and children", category: "RMNCH", high: true },
+      { name: "Common childhood diseases", category: "RMNCH", high: false },
+      { name: "Polycystic Ovary Syndrome & reproductive health", category: "RMNCH", high: false },
+      { name: "Adolescent health", category: "RMNCH", high: true },
+      { name: "Contraception and infertility", category: "RMNCH", high: false },
+      { name: "Transgender Health", category: "RMNCH", high: false },
+      // Over-arching
+      { name: "Medical Countermeasures (Vaccines, Diagnostics, Therapeutics)", category: "Overarching", high: false },
+      { name: "Climate change - environmental risk factors & health impact", category: "Overarching", high: true },
+      { name: "Oral Health (Over-arching)", category: "Overarching", high: false },
+      { name: "Ageing and elderly health", category: "Overarching", high: false },
+      { name: "Disability and rehabilitation", category: "Overarching", high: false },
+      { name: "Nursing", category: "Overarching", high: false },
+      { name: "Medical education", category: "Overarching", high: false },
+      { name: "Physiotherapy (Small Grants)", category: "Overarching", high: false }
+    ];
+
+    const CHECKLIST_GROUPS = [
+      {
+        title: "Part-A (Blinded — ZERO PI or Institute Names)",
+        items: [
+          { id: "pa1", label: "Specific, concise, and informative Project Title" },
+          { id: "pa2", label: "Structured Summary (up to 500 words: Background, Rationale, Question, Objectives, Methodology, Outcomes)" },
+          { id: "pa3", label: "6 Keywords (comma-separated) & max 10 Abbreviations" },
+          { id: "pa4", label: "Background, Problem Statement & Rationale (up to 1000 words)" },
+          { id: "pa5", label: "Key Research Question(s) & max 4 SMART Objectives" },
+          { id: "pa6", label: "Methodology (sub-headings a–m: Design, Setting, Sample Size, Data QA/Analysis, Ethics, Biosafety/CDSCO)" },
+          { id: "pa7", label: "Project Implementation Plan + Gantt / PERT Milestone Chart" },
+          { id: "pa8", label: "Potential Risks, Challenges & Mitigation Plan" },
+          { id: "pa9", label: "Expected Outcomes / Deliverables (up to 500 words) & Immediate Next Steps" },
+          { id: "pa10", label: "AI Tools Usage Disclosure (Part-A Item 14) & AMA-style References" }
+        ]
+      },
+      {
+        title: "Part-B, Team CVs & Budget",
+        items: [
+          { id: "pb1", label: "Preliminary Work by PI & Proof of Concept (up to 1000 words + picture)" },
+          { id: "pb2", label: "Team Skills & Experience + 5 Relevant Publications" },
+          { id: "pb3", label: "Institutional Support, Lab Facilities & PI/Co-PI Roles" },
+          { id: "pb4", label: "Supplementary PDF (figures, flow diagrams, tools — max 10 MB)" },
+          { id: "pb5", label: "Detailed Budget Justifications (Staff, Equipment, Contingency/Consumables, Travel, Overheads)" },
+          { id: "pb6", label: "Short Resumes for PI + up to 3 Co-PIs (at least 1 Co-PI from own institute)" },
+          { id: "pb7", label: "Up to 2 Non-Preferred Reviewers & DSIR / Institutional Recognition Docs" }
+        ]
+      }
+    ];
+
+    // State
+    let currentCategoryFilter = "All";
+    let eligibilityState = { employment: "regular" };
+    let currentGeneratedIdea = null;
+    let expandedRoadmapIndex = 2;
+    let checklistRemainingOnly = false;
+    let scoreSimulatorOpen = false;
+
+    // =========================================================
+    // 2. HELPERS: ESCAPING, TAB NAVIGATION & TOASTS
+    // =========================================================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function switchTab(tabId, updateHash = true) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        if (isActive) {
+          btn.classList.add('bg-white', 'text-navy', 'active');
+          btn.classList.remove('text-slate-200', 'hover:bg-white/10');
+        } else {
+          btn.classList.remove('bg-white', 'text-navy', 'active');
+          btn.classList.add('text-slate-200', 'hover:bg-white/10');
+        }
+      });
+
+      if (updateHash && window.location.hash !== '#' + tabId) {
+        history.replaceState(null, '', '#' + tabId);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'success'
+        ? 'bg-emerald-700 text-white'
+        : type === 'error'
+        ? 'bg-red-700 text-white'
+        : 'bg-navy text-white';
+      toast.className = `${colors} px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 transition-opacity duration-300 max-w-sm`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function pulseElement(el) {
+      if (!el) return;
+      el.classList.remove('pulse-highlight');
+      void el.offsetWidth;
+      el.classList.add('pulse-highlight');
+    }
+
+    // =========================================================
+    // 3. LIVE COUNTDOWN & INTERACTIVE ROADMAP
+    // =========================================================
+    function updateCountdown() {
+      const deadline = new Date('2027-01-20T17:00:00+05:30').getTime();
+      const now = Date.now();
+      const diff = deadline - now;
+
+      if (diff <= 0) {
+        document.getElementById('header-countdown').textContent = 'Portal Closed';
+        ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach(id => {
+          document.getElementById(id).textContent = '00';
+        });
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+      document.getElementById('header-countdown').textContent = `${days}d ${hours}h ${mins}m ${secs}s left`;
+    }
+
+    function toggleRoadmapMilestone(idx) {
+      expandedRoadmapIndex = expandedRoadmapIndex === idx ? -1 : idx;
+      renderRoadmap();
+    }
+
+    function renderRoadmap() {
+      const container = document.getElementById('roadmap-list');
+      container.innerHTML = ROADMAP_MILESTONES.map((m, idx) => {
+        const isOpen = expandedRoadmapIndex === idx;
+        return `
+          <li class="ml-5">
+            <span class="absolute -left-2.5 w-4 h-4 rounded-full ${m.dotColor} ring-4"></span>
+            <button type="button" onclick="toggleRoadmapMilestone(${idx})"
+                    class="w-full text-left rounded-xl px-3 py-2 -ml-1 hover:bg-slate-50 transition border ${isOpen ? 'border-slate-200 bg-slate-50/80' : 'border-transparent'}">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-bold ${m.labelColor} uppercase">${escapeHtml(m.date)} • ${escapeHtml(m.status)}</div>
+                <span class="text-[11px] font-semibold text-slate-400">${isOpen ? 'Hide' : 'Guidance'}</span>
+              </div>
+              <div class="text-sm font-bold text-navy mt-0.5">${escapeHtml(m.title)}</div>
+              <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(m.summary)}</p>
+              ${isOpen ? `
+                <div class="mt-2 pt-2 border-t border-slate-200 text-xs text-navy bg-steel-light/50 rounded-lg p-2.5">
+                  <strong>Recommended Action:</strong> ${escapeHtml(m.action)}
+                </div>
+              ` : ''}
+            </button>
+          </li>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    // 4. ELIGIBILITY SELF-CHECK
+    // =========================================================
+    function setEligibility(key, val) {
+      eligibilityState[key] = val;
+      const regBtn = document.getElementById('elig-emp-regular');
+      const conBtn = document.getElementById('elig-emp-contractual');
+      if (val === 'regular') {
+        regBtn.className = 'px-3 py-2 rounded-lg text-xs font-bold bg-navy text-white transition';
+        conBtn.className = 'px-3 py-2 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 transition';
+      } else {
+        conBtn.className = 'px-3 py-2 rounded-lg text-xs font-bold bg-navy text-white transition';
+        regBtn.className = 'px-3 py-2 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 transition';
+      }
+      evaluateEligibility();
+    }
+
+    function evaluateEligibility() {
+      const hasCoPI = document.getElementById('elig-copi').checked;
+      const underCap = document.getElementById('elig-cap').checked;
+      const isContractual = eligibilityState.employment === 'contractual';
+      const box = document.getElementById('eligibility-result');
+
+      if (!hasCoPI || !underCap) {
+        box.className = 'mt-5 p-4 rounded-xl border border-red-200 bg-red-50 text-red-900 text-xs space-y-1.5';
+        const issues = [];
+        if (!hasCoPI) issues.push('You must include at least one Co-PI from your own institute.');
+        if (!underCap) issues.push('PIs cannot exceed 5 ongoing ICMR grants or ₹25 Crores total ongoing ICMR funding.');
+        box.innerHTML = `<div class="font-bold text-sm">Action Required Before Applying</div><ul class="list-disc pl-4 space-y-1">${issues.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul>`;
+        return;
+      }
+
+      if (isContractual) {
+        box.className = 'mt-5 p-4 rounded-xl border border-amber-300 bg-amber-50 text-amber-950 text-xs space-y-1.5';
+        box.innerHTML = `
+          <div class="font-bold text-sm">Eligible as Contractual/Temporary PI (3 Conditions Apply)</div>
+          <ul class="list-disc pl-4 space-y-1">
+            <li><strong>Head of Institute Undertaking:</strong> Must bear all administrative &amp; financial responsibilities.</li>
+            <li><strong>Regular Co-PI Mandatory:</strong> At least one Co-PI must be a regular employee of the institute.</li>
+            <li><strong>No PI Salary:</strong> PI cannot draw any salary or remuneration from the grant.</li>
+          </ul>`;
+      } else {
+        box.className = 'mt-5 p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-950 text-xs space-y-1';
+        box.innerHTML = `
+          <div class="font-bold text-sm">Fully Eligible to Apply as Principal Investigator</div>
+          <p>Ensure institutional recognition / DSIR certificate (as applicable) is enclosed and at least one Co-PI from your institute is added on e-PMS.</p>`;
+      }
+    }
+
+    // =========================================================
+    // 5. PRIORITY AREAS EXPLORER & CROSS-TAB JUMPS
+    // =========================================================
+    function populatePriorityDropdown() {
+      const sel = document.getElementById('gen-priority');
+      sel.innerHTML = `<option value="Auto-Select High-Priority Area">Any / Auto-Select Best Fit</option>`;
+      PRIORITY_AREAS.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.name;
+        opt.textContent = p.high ? `★ ${p.name} (*)` : p.name;
+        sel.appendChild(opt);
+      });
+    }
+
+    function setPriorityCategory(cat) {
+      currentCategoryFilter = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-navy text-white transition';
+        } else {
+          btn.className = 'cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        }
+      });
+      renderPriorityGrid();
+    }
+
+    function renderPriorityGrid() {
+      const query = document.getElementById('priority-search').value.trim().toLowerCase();
+      const highOnly = document.getElementById('priority-high-only').checked;
+      const grid = document.getElementById('priority-grid');
+      const countBadge = document.getElementById('priority-count-badge');
+
+      const filtered = PRIORITY_AREAS.filter(item => {
+        if (currentCategoryFilter !== 'All' && item.category !== currentCategoryFilter) return false;
+        if (highOnly && !item.high) return false;
+        if (query && !item.name.toLowerCase().includes(query) && !item.category.toLowerCase().includes(query)) return false;
+        return true;
+      });
+
+      countBadge.textContent = `${filtered.length} of ${PRIORITY_AREAS.length} areas`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-slate-500">No priority areas match your filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <button type="button" data-priority="${escapeHtml(item.name)}"
+                onclick="jumpFromPriority(this.dataset.priority)"
+                class="text-left p-3.5 rounded-xl border ${item.high ? 'border-gold/60 bg-gold-light/40 hover:bg-gold-light' : 'border-slate-200 bg-slate-50/70 hover:bg-steel-light'} transition flex items-start justify-between gap-2 group">
+          <div>
+            <div class="text-xs font-bold ${item.high ? 'text-gold-dark' : 'text-steel'} uppercase tracking-wider mb-0.5">
+              ${escapeHtml(item.category)} ${item.high ? '• High Priority ★' : ''}
+            </div>
+            <div class="text-sm font-semibold text-navy group-hover:text-steel transition">${escapeHtml(item.name)}</div>
+          </div>
+          <span class="text-xs font-bold text-slate-400 group-hover:text-navy shrink-0 mt-1">Ideate →</span>
+        </button>
+      `).join('');
+    }
+
+    function prefillAndGoToGenerator(track) {
+      const el = document.getElementById('gen-track');
+      el.value = track;
+      switchTab('generator');
+      pulseElement(el);
+      showToast(`Selected ${track} Grant Track in Idea Generator`, 'info');
+    }
+
+    function jumpFrom4D(dType) {
+      const el = document.getElementById('gen-4d');
+      el.value = dType;
+      switchTab('generator');
+      pulseElement(el);
+      showToast(`Pre-selected ${dType} Research in Idea Generator`, 'info');
+    }
+
+    function jumpFromPriority(priorityName) {
+      const el = document.getElementById('gen-priority');
+      el.value = priorityName;
+      switchTab('generator');
+      pulseElement(el);
+      showToast(`Pre-selected "${priorityName}" in Idea Generator`, 'info');
+    }
+
+    function applySampleTopic(topic, dept, d4, priority) {
+      document.getElementById('gen-topic').value = topic;
+      document.getElementById('gen-dept').value = dept;
+      document.getElementById('gen-4d').value = d4;
+      document.getElementById('gen-priority').value = priority;
+      pulseElement(document.getElementById('gen-topic'));
+      showToast('Loaded sample clinical research prompt. Click Generate!', 'info');
+    }
+
+    // =========================================================
+    // 6. API CONFIG & SMART OFFLINE / GEMINI IDEA GENERATOR
+    // =========================================================
+    function getStoredApiKey() {
+      try { return localStorage.getItem('nriims_gemini_api_key') || ''; } catch { return ''; }
+    }
+
+    function getStoredModel() {
+      try { return localStorage.getItem('nriims_gemini_model') || 'gemini-2.5-flash'; } catch { return 'gemini-2.5-flash'; }
+    }
+
+    function updateApiUiState() {
+      const key = getStoredApiKey().trim();
+      const model = getStoredModel();
+      const badge = document.getElementById('engine-mode-badge');
+      const statusPill = document.getElementById('api-status-pill');
+      const toggleLabel = document.getElementById('api-toggle-label');
+      const keyInput = document.getElementById('gemini-api-key-input');
+      const modelSel = document.getElementById('gemini-model-select');
+
+      if (keyInput && key) keyInput.value = key;
+      if (modelSel) modelSel.value = model;
+
+      if (key) {
+        badge.textContent = `Powered by Gemini AI (${model})`;
+        badge.className = 'text-xs font-bold uppercase tracking-wider text-emerald-900 bg-emerald-100 px-2.5 py-1 rounded-full';
+        statusPill.textContent = 'Live Gemini API Active';
+        statusPill.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
+        toggleLabel.textContent = 'Gemini API Key Saved';
+      } else {
+        badge.textContent = 'Smart Concept Synthesis Engine';
+        badge.className = 'text-xs font-bold uppercase tracking-wider text-gold-dark bg-gold-light px-2.5 py-1 rounded-full';
+        statusPill.textContent = 'Offline Engine Active';
+        statusPill.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700';
+        toggleLabel.textContent = 'Configure Gemini API Key (Optional)';
+      }
+    }
+
+    function toggleApiConfig() {
+      document.getElementById('api-config-drawer').classList.toggle('hidden');
+    }
+
+    function saveApiKey() {
+      const key = document.getElementById('gemini-api-key-input').value.trim();
+      const model = document.getElementById('gemini-model-select').value;
+      if (!key) {
+        showToast('Please paste a valid Gemini API key or click "Use Offline".', 'error');
+        return;
+      }
+      localStorage.setItem('nriims_gemini_api_key', key);
+      localStorage.setItem('nriims_gemini_model', model);
+      updateApiUiState();
+      document.getElementById('api-config-drawer').classList.add('hidden');
+      showToast('Gemini API key saved locally for live AI generation.', 'success');
+    }
+
+    function clearApiKey() {
+      localStorage.removeItem('nriims_gemini_api_key');
+      document.getElementById('gemini-api-key-input').value = '';
+      updateApiUiState();
+      showToast('Switched to built-in Smart Concept Engine (no API key needed).', 'info');
+    }
+
+    async function callGeminiWithBackoff(payload, apiKey, model, retries = 2) {
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) {
+            if (response.status === 429 || response.status >= 500) {
+              throw new Error(`HTTP ${response.status}`);
+            }
+            const errData = await response.json().catch(() => ({}));
+            throw new Error(errData.error?.message || `HTTP ${response.status}`);
+          }
+          return await response.json();
+        } catch (err) {
+          if (attempt === retries) throw err;
+          await new Promise(res => setTimeout(res, Math.pow(2, attempt) * 900));
+        }
+      }
+    }
+
+    // Rich Offline Concept Synthesis Engine tailored to Dept, Track, 4Ds, Priority, and Topic
+    function synthesizeOfflineConceptNote({ topic, dept, track, d4, priority }) {
+      const resolvedPriority = priority === 'Auto-Select High-Priority Area'
+        ? PRIORITY_AREAS.filter(p => p.high)[Math.floor(Math.random() * PRIORITY_AREAS.filter(p => p.high).length)].name
+        : priority;
+
+      const resolvedD4 = d4 === 'Any'
+        ? (track === 'Intermediate' ? 'Delivery' : ['Development', 'Delivery', 'Descriptive', 'Discovery'][Math.floor(Math.random() * 4)])
+        : d4;
+
+      const isSmall = track === 'Small';
+      const trackBadge = isSmall ? 'Small ANVESHAN (2027)' : 'Intermediate NISCHAYAK ANVESHAN (2027)';
+      const suggestedBudget = isSmall ? '₹68 Lakhs – ₹1.45 Crores' : '₹3.20 Crores – ₹5.80 Crores';
+      const suggestedDuration = isSmall ? '36 Months (+ 6m Prep)' : '48 Months (+ 6m Prep)';
+
+      const cleanTopic = topic || `${resolvedPriority} burden and care gaps in coastal and tribal Andhra Pradesh`;
+
+      const d4Profiles = {
+        Discovery: {
+          titlePrefix: isSmall ? 'Biomarker Discovery and Proof-of-Concept Profiling for' : 'Multi-Omic & Translational Target Validation Network for',
+          design: isSmall
+            ? 'Prospective translational case-control discovery cohort (n = 240; 120 cases, 120 age/sex-matched controls) at a tertiary teaching hospital with biobanked serum/tissue validation.'
+            : 'Multicentre nested case-cohort discovery and external validation platform (n = 1,400 across 4 Andhra Pradesh medical colleges) integrating standardized bio-repository protocols and blinded assay validation.',
+          deliverables: [
+            `Validated candidate diagnostic/prognostic signature panel for ${resolvedPriority} with ROC-AUC ≥ 0.85.`,
+            'Standardized SOPs, biobank metadata registry, and IP/patent disclosure filing.',
+            'Preliminary translational dossier ready for Phase-1/Development-track device prototyping.'
+          ],
+          coDepts: 'Biochemistry, Pathology, Genetics / Molecular Biology, and Biostatistics'
+        },
+        Development: {
+          titlePrefix: isSmall ? 'Point-of-Care Diagnostic & Clinical Intervention Validation for' : 'Multicentre Phase-2/3 Pragmatic Efficacy Trial & Device Scale-Up for',
+          design: isSmall
+            ? 'Two-centre prospective diagnostic accuracy (STARD-compliant) / Phase-2 open-label randomized pilot study (n = 320) comparing the simplified low-cost intervention against reference standard care.'
+            : 'Multicentre, cluster-randomized / adaptive Phase-2/3 clinical trial (n = 1,800 across 6 district & teaching hospitals in Andhra Pradesh) with blinded outcome adjudication and cost-effectiveness analysis.',
+          deliverables: [
+            `Clinically validated, affordable screening or therapeutic protocol tailored to ${resolvedPriority} in Indian secondary-care settings.`,
+            'CDSCO / regulatory readiness package, sensitivity-specificity benchmarks, and health-economic ICER report.',
+            'Open-access clinical decision algorithm integrated into hospital EMR workflows.'
+          ],
+          coDepts: 'Pharmacology, Microbiology/Pathology, Biomedical Engineering, and Clinical Epidemiology'
+        },
+        Delivery: {
+          titlePrefix: isSmall ? 'Implementation Optimization at Ayushman Arogya Mandirs for' : 'Statewide Health-System Implementation & Scale-Up Consortium for',
+          design: isSmall
+            ? 'Mixed-methods implementation study (RE-AIM & CFIR frameworks) using a stepped-wedge before-after design across 12 PHCs / Ayushman Arogya Mandirs (n = 960 beneficiaries) with fidelity audits.'
+            : 'Hybrid Type-2 effectiveness-implementation stepped-wedge cluster randomized trial across 4 districts of Andhra Pradesh (48 health facilities; n = 4,800 participants) co-designed with State NHM programme managers.',
+          deliverables: [
+            'Context-adapted implementation playbook demonstrating ≥ 25% improvement in screening-to-treatment completion.',
+            'ASHA / CHO digital training module and supervisory audit dashboard aligned with National Health Programmes.',
+            'Policy brief and unit-cost scale-up roadmap submitted to State Health Department & ICMR.'
+          ],
+          coDepts: 'Community Medicine, Public Health, Nursing, Health Economics, and State NHM Nodal Officers'
+        },
+        Descriptive: {
+          titlePrefix: isSmall ? 'District-Level Epidemiological & Risk-Factor Mapping of' : 'Multicentre Longitudinal Cohort & Geospatial Determinant Study of',
+          design: isSmall
+            ? 'Cross-sectional analytical & 18-month longitudinal surveillance study using multistage stratified cluster sampling (n = 1,200) across urban, rural, and agency areas with standardized biomarker/environmental exposure measurement.'
+            : 'Statewide prospective longitudinal cohort across 5 agro-climatic and tribal zones of Andhra Pradesh (n = 6,000 followed for 36 months) linking clinical phenotyping, geospatial exposure, and health-service utilization.',
+          deliverables: [
+            `Age-, sex-, and region-stratified prevalence, incidence, and attributable risk estimates for ${resolvedPriority}.`,
+            'De-identified research dataset and risk-prediction nomogram for district health planning.',
+            'Targeted high-risk screening criteria to inform future Development or Delivery trials.'
+          ],
+          coDepts: 'Community Medicine, General Medicine, Statistics/Epidemiology, and Environmental Health'
+        }
+      };
+
+      const profile = d4Profiles[resolvedD4] || d4Profiles.Delivery;
+
+      const title = `${profile.titlePrefix} ${cleanTopic} (${dept}-Led ${resolvedD4} Study)`;
+
+      const problemStatementAndRationale =
+        `Despite national programme guidelines, ${cleanTopic} remains a major contributor to preventable morbidity, delayed care-seeking, and out-of-pocket expenditure across coastal, rural, and tribal districts of Andhra Pradesh. Existing hospital data is fragmented, and frontline teams lack validated, resource-appropriate protocols suited to Indian tertiary and primary-care workflows. Addressing ICMR Table 1 Priority "${resolvedPriority}" through a ${resolvedD4.toLowerCase()}-focused ${dept} lens bridges a critical evidence-to-practice gap with high national scalability.`;
+
+      const keyResearchQuestion =
+        `In patients/populations affected by ${cleanTopic} within Indian clinical and community settings, does a structured ${dept}-anchored ${resolvedD4.toLowerCase()} strategy significantly improve measurable clinical, diagnostic, or health-system coverage outcomes over ${isSmall ? '36' : '48'} months compared with routine standard of care?`;
+
+      const smartObjectives = [
+        `To establish baseline burden, clinical phenotypes, or care-cascade bottlenecks related to ${cleanTopic} across the study population within Months 1–9.`,
+        `To design, standardize, and pilot-verify the ${resolvedD4.toLowerCase()} protocol/intervention with QA/QC benchmarks and IEC/regulatory approvals by Month 12.`,
+        `To evaluate primary effectiveness, diagnostic accuracy, or implementation fidelity using blinded outcome assessment across Months 13–${isSmall ? '30' : '40'}.`,
+        `To estimate incremental cost-effectiveness, equity impact (including underserved/tribal groups), and scalability roadmap for State/National adoption by project completion.`
+      ];
+
+      const methodologySnapshot =
+        `Study Setting & Design: ${profile.design} ` +
+        `Sample Size & Analysis: Powered at 80% (α = 0.05, accounting for 15% attrition and cluster design effect where applicable); intention-to-treat and multivariable mixed-effects regression in R/STATA. ` +
+        `Governance & QA: Institutional Ethics Committee (IEC) approval, CTRI registration (if interventional), standardized e-CRF with 10% source-data verification, and strict blinding of ICMR Part-A.`;
+
+      const suggestedTeam = isSmall
+        ? `Lead PI (${dept}) + 1 Mandatory Regular Co-PI from own institute + Collaborating Co-PIs from ${profile.coDepts}.`
+        : `Lead PI (${dept}) + Mandatory Regular Co-PI (own institute) + 3–4 Statewide Partner Medical College Co-PIs (${profile.coDepts}) + State Public Health Program Liaison.`;
+
+      const rubricAlignmentTips = [
+        'Methodology (30/100): Explicitly show your sample size formula, effect-size assumptions, blinding, and statistical plan under Part-A sub-headings a–m.',
+        'Rationale & Impact (40/100): Quantify local Andhra Pradesh / Indian disease burden and link deliverables directly to National Health Mission / Ayushman Arogya Mandir indicators.',
+        'Novelty & Milestones (30/100): Highlight what is genuinely new over existing ICMR guidelines and include a realistic quarter-wise Gantt chart with go/no-go checkpoints.'
+      ];
+
+      return {
+        title,
+        trackBadge,
+        fourDType: `${resolvedD4} Research`,
+        suggestedBudget,
+        suggestedDuration,
+        priorityArea: resolvedPriority,
+        problemStatementAndRationale,
+        keyResearchQuestion,
+        smartObjectives,
+        methodologySnapshot,
+        expectedDeliverables: profile.deliverables,
+        suggestedTeam,
+        rubricAlignmentTips,
+        engineSource: 'Smart Concept Engine'
+      };
+    }
+
+    async function generateResearchIdea(isSurprise) {
+      const topicEl = document.getElementById('gen-topic');
+      const deptEl = document.getElementById('gen-dept');
+      const trackEl = document.getElementById('gen-track');
+      const d4El = document.getElementById('gen-4d');
+      const prioEl = document.getElementById('gen-priority');
+
+      if (isSurprise) {
+        const highPriorityList = PRIORITY_AREAS.filter(p => p.high);
+        const randomPrio = highPriorityList[Math.floor(Math.random() * highPriorityList.length)];
+        prioEl.value = randomPrio.name;
+        topicEl.value = "";
+        pulseElement(prioEl);
+      }
+
+      const topic = topicEl.value.trim();
+      const dept = deptEl.value;
+      const track = trackEl.value;
+      const d4 = d4El.value;
+      const priority = prioEl.value;
+      const apiKey = getStoredApiKey().trim();
+      const model = getStoredModel();
+
+      const btnGen = document.getElementById('btn-generate');
+      const btnSur = document.getElementById('btn-surprise');
+      const loading = document.getElementById('generator-loading');
+      const outputCard = document.getElementById('generated-idea-card');
+
+      btnGen.disabled = true;
+      btnSur.disabled = true;
+      loading.classList.remove('hidden');
+      outputCard.classList.add('hidden');
+
+      try {
+        let idea;
+
+        if (apiKey) {
+          const trackDetails = track === 'Small'
+            ? 'ICMR Small Extramural Grants ("ANVESHAN") 2027 (Budget: ₹10 Lakhs to < ₹2 Crores; Duration: up to 3 years + 6 months prep)'
+            : 'ICMR Intermediate Extramural Grants ("NISCHAYAK ANVESHAN") 2027 (Budget: ₹2 Crores to < ₹8 Crores; Duration: up to 4 years + 6 months prep)';
+
+          const systemPrompt = `You are a senior ICMR grant reviewer and medical research mentor assisting faculty at NRI Institute of Medical Sciences (NRIIMS), Visakhapatnam and medical/allied health colleges across Andhra Pradesh, India.
+Generate a highly competitive, realistic, ICMR Part-A aligned Concept Note for the 2027 Extramural Grants Call. Keep Part-A blinded (no personal PI names). Ensure strong alignment with Indian public health/clinical priorities and the 100-mark ICMR scoring rubric (Methodology 30, Rationale 20, Impact 20, Novelty 15, Implementation 15).`;
+
+          const userPrompt = `Create a structured ICMR 2027 Grant Concept Note with these parameters:
+- Grant Track: ${trackDetails}
+- Lead Department / Specialty: ${dept}
+- Research Category (4 Ds): ${d4}
+- Priority Area (ICMR Table 1): ${priority}
+- Faculty Topic / Clinical Problem: ${topic || 'Select an urgent, high-impact clinical or public health problem relevant to Andhra Pradesh / India.'}`;
+
+          const payload = {
+            contents: [{ parts: [{ text: userPrompt }] }],
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            generationConfig: {
+              responseMimeType: "application/json",
+              responseSchema: {
+                type: "OBJECT",
+                properties: {
+                  title: { type: "STRING" },
+                  trackBadge: { type: "STRING" },
+                  fourDType: { type: "STRING" },
+                  suggestedBudget: { type: "STRING" },
+                  suggestedDuration: { type: "STRING" },
+                  priorityArea: { type: "STRING" },
+                  problemStatementAndRationale: { type: "STRING" },
+                  keyResearchQuestion: { type: "STRING" },
+                  smartObjectives: { type: "ARRAY", items: { type: "STRING" } },
+                  methodologySnapshot: { type: "STRING" },
+                  expectedDeliverables: { type: "ARRAY", items: { type: "STRING" } },
+                  suggestedTeam: { type: "STRING" },
+                  rubricAlignmentTips: { type: "ARRAY", items: { type: "STRING" } }
+                },
+                required: [
+                  "title", "trackBadge", "fourDType", "suggestedBudget", "suggestedDuration",
+                  "priorityArea", "problemStatementAndRationale", "keyResearchQuestion",
+                  "smartObjectives", "methodologySnapshot", "expectedDeliverables",
+                  "suggestedTeam", "rubricAlignmentTips"
+                ]
+              }
+            }
+          };
+
+          try {
+            const result = await callGeminiWithBackoff(payload, apiKey, model);
+            const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!text) throw new Error('Empty response from Gemini API.');
+            idea = JSON.parse(text);
+            idea.engineSource = `Gemini (${model})`;
+          } catch (apiErr) {
+            showToast(`Gemini API call failed (${apiErr.message}). Generated using offline engine instead.`, 'error');
+            idea = synthesizeOfflineConceptNote({ topic, dept, track, d4, priority });
+          }
+        } else {
+          // Brief UX delay so faculty see the drafting feedback cleanly
+          await new Promise(res => setTimeout(res, 380));
+          idea = synthesizeOfflineConceptNote({ topic, dept, track, d4, priority });
+        }
+
+        idea.id = 'idea_' + Date.now();
+        idea.createdAt = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        currentGeneratedIdea = idea;
+        renderGeneratedIdea(idea);
+        outputCard.classList.remove('hidden');
+        outputCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast('Concept Note generated successfully!', 'success');
+      } finally {
+        btnGen.disabled = false;
+        btnSur.disabled = false;
+        loading.classList.add('hidden');
+      }
+    }
+
+    function renderGeneratedIdea(idea) {
+      const body = document.getElementById('idea-content-body');
+      const sourceTag = document.getElementById('idea-source-tag');
+      sourceTag.textContent = idea.engineSource || 'Smart Concept Engine';
+
+      body.innerHTML = `
+        <div class="border-b border-slate-200 pb-4">
+          <div class="flex flex-wrap gap-2 mb-2">
+            <span class="text-xs font-bold bg-navy text-white px-2.5 py-1 rounded-full">${escapeHtml(idea.trackBadge)}</span>
+            <span class="text-xs font-bold bg-steel-light text-steel px-2.5 py-1 rounded-full">${escapeHtml(idea.fourDType)}</span>
+            <span class="text-xs font-bold bg-gold-light text-gold-dark px-2.5 py-1 rounded-full">${escapeHtml(idea.suggestedBudget)} • ${escapeHtml(idea.suggestedDuration)}</span>
+          </div>
+          <h3 class="serif-heading text-xl sm:text-2xl font-bold text-navy leading-snug">${escapeHtml(idea.title)}</h3>
+          <p class="text-xs text-slate-500 mt-1"><strong>Priority Area:</strong> ${escapeHtml(idea.priorityArea)}</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+          <div class="space-y-4">
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-steel mb-1">Problem Statement &amp; Rationale</h4>
+              <p class="text-slate-700 leading-relaxed">${escapeHtml(idea.problemStatementAndRationale)}</p>
+            </div>
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-steel mb-1">Key Research Question</h4>
+              <p class="text-navy font-semibold bg-slate-50 border-l-4 border-navy p-3 rounded-r-lg">${escapeHtml(idea.keyResearchQuestion)}</p>
+            </div>
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-steel mb-1">SMART Objectives (Max 4)</h4>
+              <ol class="list-decimal pl-5 space-y-1.5 text-slate-700">
+                ${(idea.smartObjectives || []).map(o => `<li>${escapeHtml(o)}</li>`).join('')}
+              </ol>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-steel mb-1">Study Design &amp; Methodology Snapshot</h4>
+              <p class="text-slate-700 leading-relaxed">${escapeHtml(idea.methodologySnapshot)}</p>
+            </div>
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-steel mb-1">Expected Deliverables &amp; Impact</h4>
+              <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                ${(idea.expectedDeliverables || []).map(d => `<li>${escapeHtml(d)}</li>`).join('')}
+              </ul>
+            </div>
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-steel mb-1">Suggested Inter-Departmental / Statewide Team</h4>
+              <p class="text-slate-700">${escapeHtml(idea.suggestedTeam)}</p>
+            </div>
+            <div class="bg-gold-light/60 border border-gold/40 rounded-xl p-3.5">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-gold-dark mb-1.5">100-Mark Rubric Alignment Tips</h4>
+              <ul class="list-disc pl-4 space-y-1 text-xs text-slate-800">
+                ${(idea.rubricAlignmentTips || []).map(t => `<li>${escapeHtml(t)}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function formatIdeaAsText(i, markdown = false) {
+      if (markdown) {
+        return `# ICMR 2027 Concept Note\n\n` +
+          `## ${i.title}\n` +
+          `- **Track:** ${i.trackBadge}\n` +
+          `- **4-D Category:** ${i.fourDType}\n` +
+          `- **Budget & Duration:** ${i.suggestedBudget} (${i.suggestedDuration})\n` +
+          `- **Priority Area:** ${i.priorityArea}\n\n` +
+          `### Problem Statement & Rationale\n${i.problemStatementAndRationale}\n\n` +
+          `### Key Research Question\n> ${i.keyResearchQuestion}\n\n` +
+          `### SMART Objectives\n${i.smartObjectives.map((o, idx) => `${idx + 1}. ${o}`).join('\n')}\n\n` +
+          `### Methodology Snapshot\n${i.methodologySnapshot}\n\n` +
+          `### Expected Deliverables\n${i.expectedDeliverables.map(d => `- ${d}`).join('\n')}\n\n` +
+          `### Suggested Team\n${i.suggestedTeam}\n\n` +
+          `### 100-Mark Rubric Alignment Tips\n${i.rubricAlignmentTips.map(t => `- ${t}`).join('\n')}\n`;
+      }
+      return `ICMR 2027 CONCEPT NOTE
+Title: ${i.title}
+Track: ${i.trackBadge} | 4-D Type: ${i.fourDType}
+Budget & Duration: ${i.suggestedBudget} (${i.suggestedDuration})
+Priority Area: ${i.priorityArea}
+
+PROBLEM STATEMENT & RATIONALE:
+${i.problemStatementAndRationale}
+
+KEY RESEARCH QUESTION:
+${i.keyResearchQuestion}
+
+SMART OBJECTIVES:
+${i.smartObjectives.map((o, idx) => `${idx + 1}. ${o}`).join('\n')}
+
+METHODOLOGY SNAPSHOT:
+${i.methodologySnapshot}
+
+EXPECTED DELIVERABLES:
+${i.expectedDeliverables.map(d => `- ${d}`).join('\n')}
+
+SUGGESTED TEAM:
+${i.suggestedTeam}`;
+    }
+
+    async function copyTextSafe(text, successMsg) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        showToast(successMsg, 'success');
+      } catch {
+        showToast('Unable to access clipboard automatically.', 'error');
+      }
+    }
+
+    function copyCurrentIdea() {
+      if (!currentGeneratedIdea) return;
+      copyTextSafe(formatIdeaAsText(currentGeneratedIdea, false), 'Concept Note copied to clipboard!');
+    }
+
+    function downloadCurrentIdeaMarkdown() {
+      if (!currentGeneratedIdea) return;
+      const md = formatIdeaAsText(currentGeneratedIdea, true);
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `icmr_2027_concept_note_${currentGeneratedIdea.id}.md`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Concept Note downloaded as Markdown (.md)!', 'success');
+    }
+
+    function getSavedIdeas() {
+      try {
+        return JSON.parse(localStorage.getItem('nriims_icmr_ideas') || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCurrentIdea() {
+      if (!currentGeneratedIdea) return;
+      const saved = getSavedIdeas();
+      if (saved.some(item => item.id === currentGeneratedIdea.id)) {
+        showToast('This idea is already in your Idea Bank.', 'info');
+        return;
+      }
+      saved.unshift(currentGeneratedIdea);
+      localStorage.setItem('nriims_icmr_ideas', JSON.stringify(saved));
+      renderIdeaBank();
+      showToast('Saved to your Idea Bank!', 'success');
+    }
+
+    function loadSavedIdea(id) {
+      const saved = getSavedIdeas();
+      const found = saved.find(item => item.id === id);
+      if (!found) return;
+      currentGeneratedIdea = found;
+      renderGeneratedIdea(found);
+      const card = document.getElementById('generated-idea-card');
+      card.classList.remove('hidden');
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function deleteSavedIdea(id) {
+      const saved = getSavedIdeas().filter(item => item.id !== id);
+      localStorage.setItem('nriims_icmr_ideas', JSON.stringify(saved));
+      renderIdeaBank();
+      showToast('Idea removed from Idea Bank.', 'info');
+    }
+
+    function renderIdeaBank() {
+      const saved = getSavedIdeas();
+      document.getElementById('idea-bank-count').textContent = `${saved.length} Saved`;
+      const navBadge = document.getElementById('nav-idea-badge');
+      if (saved.length > 0) {
+        navBadge.textContent = saved.length;
+        navBadge.classList.remove('hidden');
+      } else {
+        navBadge.classList.add('hidden');
+      }
+
+      const list = document.getElementById('idea-bank-list');
+      if (saved.length === 0) {
+        list.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-300">No saved ideas yet. Generate a concept note above and click "Save to Idea Bank".</div>`;
+        return;
+      }
+
+      list.innerHTML = saved.map(item => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[11px] font-bold text-steel uppercase">${escapeHtml(item.trackBadge)} • ${escapeHtml(item.fourDType)}</span>
+              <span class="text-[11px] text-slate-400">${escapeHtml(item.createdAt || '')}</span>
+            </div>
+            <h4 class="font-bold text-navy text-sm line-clamp-2">${escapeHtml(item.title)}</h4>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-200">
+            <button onclick="loadSavedIdea('${escapeHtml(item.id)}')" class="text-xs font-bold text-steel hover:text-navy">Open Concept Note →</button>
+            <button onclick="deleteSavedIdea('${escapeHtml(item.id)}')" class="text-xs font-semibold text-slate-400 hover:text-red-600">Remove</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function printCurrentIdea() {
+      document.body.classList.add('printing-idea');
+      window.print();
+      document.body.classList.remove('printing-idea');
+    }
+
+    function printCallLetter() {
+      document.body.classList.add('printing-call-letter');
+      window.print();
+      document.body.classList.remove('printing-call-letter');
+    }
+
+    // =========================================================
+    // 7. RUBRIC SELF-SCORE SIMULATOR & READINESS CHECKLIST
+    // =========================================================
+    function toggleScoreSimulator() {
+      scoreSimulatorOpen = !scoreSimulatorOpen;
+      const btn = document.getElementById('sim-toggle-btn');
+      const box = document.getElementById('sim-score-box');
+      const sliders = document.querySelectorAll('.rubric-slider');
+
+      if (scoreSimulatorOpen) {
+        btn.textContent = 'Static Weights';
+        btn.className = 'shrink-0 text-xs font-bold px-3 py-1.5 rounded-lg bg-navy text-white transition';
+        box.classList.remove('hidden');
+        sliders.forEach(s => s.classList.remove('hidden'));
+        updateSimulatedScore();
+      } else {
+        btn.textContent = 'Self-Score Mode';
+        btn.className = 'shrink-0 text-xs font-bold px-3 py-1.5 rounded-lg bg-steel-light text-steel hover:bg-navy hover:text-white transition';
+        box.classList.add('hidden');
+        sliders.forEach(s => s.classList.add('hidden'));
+        // Restore official static rubric display
+        document.getElementById('score-label-meth').textContent = '30 Marks';
+        document.getElementById('bar-meth').style.width = '100%';
+        document.getElementById('score-label-rat').textContent = '20 Marks';
+        document.getElementById('bar-rat').style.width = '67%';
+        document.getElementById('score-label-imp').textContent = '20 Marks';
+        document.getElementById('bar-imp').style.width = '67%';
+        document.getElementById('score-label-nov').textContent = '15 Marks';
+        document.getElementById('bar-nov').style.width = '50%';
+        document.getElementById('score-label-impl').textContent = '15 Marks';
+        document.getElementById('bar-impl').style.width = '50%';
+      }
+    }
+
+    function updateSimulatedScore() {
+      const m = Number(document.getElementById('slider-meth').value);
+      const r = Number(document.getElementById('slider-rat').value);
+      const im = Number(document.getElementById('slider-imp').value);
+      const n = Number(document.getElementById('slider-nov').value);
+      const ip = Number(document.getElementById('slider-impl').value);
+      const total = m + r + im + n + ip;
+
+      document.getElementById('score-label-meth').textContent = `${m} / 30`;
+      document.getElementById('bar-meth').style.width = `${(m / 30) * 100}%`;
+      document.getElementById('score-label-rat').textContent = `${r} / 20`;
+      document.getElementById('bar-rat').style.width = `${(r / 20) * 100}%`;
+      document.getElementById('score-label-imp').textContent = `${im} / 20`;
+      document.getElementById('bar-imp').style.width = `${(im / 20) * 100}%`;
+      document.getElementById('score-label-nov').textContent = `${n} / 15`;
+      document.getElementById('bar-nov').style.width = `${(n / 15) * 100}%`;
+      document.getElementById('score-label-impl').textContent = `${ip} / 15`;
+      document.getElementById('bar-impl').style.width = `${(ip / 15) * 100}%`;
+
+      document.getElementById('sim-total-badge').textContent = `${total} / 100`;
+
+      const sections = [
+        { name: 'Methodology', ratio: m / 30 },
+        { name: 'Rationale', ratio: r / 20 },
+        { name: 'Health Impact', ratio: im / 20 },
+        { name: 'Novelty', ratio: n / 15 },
+        { name: 'Implementation & Milestones', ratio: ip / 15 }
+      ].sort((a, b) => a.ratio - b.ratio);
+
+      let tier = '';
+      if (total >= 85) tier = 'Highly Competitive — Ready for internal peer-review clinic.';
+      else if (total >= 70) tier = 'Promising Draft — Strengthen your lowest-scoring section before upload.';
+      else tier = 'Needs Major Revision — Prioritize Methodology & Study Design first.';
+
+      document.getElementById('sim-verdict').textContent = `${tier} Lowest area: ${sections[0].name} (${Math.round(sections[0].ratio * 100)}%).`;
+    }
+
+    function getChecklistState() {
+      try {
+        return JSON.parse(localStorage.getItem('nriims_icmr_checklist') || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function toggleChecklistItem(id) {
+      const state = getChecklistState();
+      state[id] = !state[id];
+      localStorage.setItem('nriims_icmr_checklist', JSON.stringify(state));
+      if (checklistRemainingOnly) {
+        renderChecklist();
+      } else {
+        updateChecklistProgress();
+      }
+    }
+
+    function toggleChecklistFilter() {
+      checklistRemainingOnly = !checklistRemainingOnly;
+      const btn = document.getElementById('checklist-filter-btn');
+      btn.textContent = checklistRemainingOnly ? 'Show All' : 'Show Remaining';
+      btn.className = checklistRemainingOnly
+        ? 'text-xs font-bold px-2.5 py-1 rounded-lg bg-navy text-white transition'
+        : 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      renderChecklist();
+    }
+
+    function copyChecklistSummary() {
+      const state = getChecklistState();
+      const total = CHECKLIST_GROUPS.reduce((sum, g) => sum + g.items.length, 0);
+      const checked = CHECKLIST_GROUPS.reduce((sum, g) => sum + g.items.filter(i => state[i.id]).length, 0);
+      const lines = [`ICMR 2027 Proposal Readiness: ${checked}/${total} (${Math.round((checked / total) * 100)}%)`];
+      CHECKLIST_GROUPS.forEach(g => {
+        lines.push(`\n${g.title}:`);
+        g.items.forEach(i => lines.push(`${state[i.id] ? '[x]' : '[ ]'} ${i.label}`));
+      });
+      copyTextSafe(lines.join('\n'), 'Checklist readiness summary copied!');
+    }
+
+    function resetChecklist() {
+      localStorage.removeItem('nriims_icmr_checklist');
+      renderChecklist();
+      showToast('Checklist reset.', 'info');
+    }
+
+    function updateChecklistProgress() {
+      const state = getChecklistState();
+      const total = CHECKLIST_GROUPS.reduce((sum, g) => sum + g.items.length, 0);
+      const checked = CHECKLIST_GROUPS.reduce((sum, g) => sum + g.items.filter(i => state[i.id]).length, 0);
+      const pct = Math.round((checked / total) * 100);
+      document.getElementById('checklist-pct').textContent = `${pct}% Ready (${checked}/${total})`;
+      document.getElementById('checklist-bar').style.width = `${pct}%`;
+      document.getElementById('nav-checklist-badge').textContent = `${pct}%`;
+    }
+
+    function renderChecklist() {
+      const state = getChecklistState();
+      const container = document.getElementById('checklist-container');
+      container.innerHTML = CHECKLIST_GROUPS.map(group => {
+        const items = checklistRemainingOnly
+          ? group.items.filter(i => !state[i.id])
+          : group.items;
+
+        if (items.length === 0) {
+          return `
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-steel border-b border-slate-200 pb-1.5 mb-2">${escapeHtml(group.title)}</h3>
+              <p class="text-xs text-emerald-700 font-semibold py-2">All items completed in this section!</p>
+            </div>
+          `;
+        }
+
+        return `
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-steel border-b border-slate-200 pb-1.5 mb-2.5">${escapeHtml(group.title)}</h3>
+            <div class="space-y-2">
+              ${items.map(item => `
+                <label class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200 transition">
+                  <input type="checkbox" ${state[item.id] ? 'checked' : ''} onchange="toggleChecklistItem('${escapeHtml(item.id)}')"
+                         class="mt-0.5 w-4 h-4 accent-navy rounded cursor-pointer shrink-0" />
+                  <span class="text-xs sm:text-sm text-slate-700 leading-snug">${escapeHtml(item.label)}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+      updateChecklistProgress();
+    }
+
+    // =========================================================
+    // 8. CALL LETTER PARTNER INSTITUTION CUSTOMIZER
+    // =========================================================
+    function toggleLetterCustomizer() {
+      document.getElementById('letter-customizer').classList.toggle('hidden');
+    }
+
+    function applyLetterCustomization() {
+      const inst = document.getElementById('cust-inst-name').value.trim() || 'NRI Institute of Medical Sciences (NRIIMS), Visakhapatnam';
+      const sigL = document.getElementById('cust-sig-left').value.trim() || 'Research Committee, NRIIMS';
+      const sigR = document.getElementById('cust-sig-right').value.trim() || 'Principal, NRIIMS';
+
+      document.getElementById('letter-header-inst').textContent = inst;
+      document.getElementById('letter-to-inst').textContent = inst;
+      document.getElementById('letter-body-inst').textContent = inst;
+      document.getElementById('letter-sig-left').textContent = sigL;
+      document.getElementById('letter-sig-left-sub').textContent = inst;
+      document.getElementById('letter-sig-right').textContent = sigR;
+      document.getElementById('letter-sig-right-sub').textContent = inst;
+    }
+
+    function resetLetterInstitution() {
+      document.getElementById('cust-inst-name').value = 'NRI Institute of Medical Sciences (NRIIMS), Visakhapatnam';
+      document.getElementById('cust-sig-left').value = 'Research Committee, NRIIMS';
+      document.getElementById('cust-sig-right').value = 'Principal, NRIIMS';
+      applyLetterCustomization();
+      document.getElementById('letter-sig-left-sub').textContent = 'NRI Institute of Medical Sciences';
+      document.getElementById('letter-sig-right-sub').textContent = 'NRI Institute of Medical Sciences';
+      showToast('Restored NRIIMS default letterhead.', 'info');
+    }
+
+    // =========================================================
+    // 9. INITIALIZATION
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      renderRoadmap();
+      evaluateEligibility();
+      populatePriorityDropdown();
+      renderPriorityGrid();
+      renderIdeaBank();
+      renderChecklist();
+      updateApiUiState();
+
+      // Restore tab from URL hash if present
+      const initialHash = window.location.hash.replace('#', '');
+      if (['overview', 'generator', 'priorities', 'rubric', 'call-letter'].includes(initialHash)) {
+        switchTab(initialHash, false);
+      }
+    });
+  </script>
+</body>
+</html>
